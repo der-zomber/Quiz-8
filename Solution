@@ -1,0 +1,16 @@
+class Solution {
+public:
+    int findKthLargest(vector<int>& nums, int k) {
+        priority_queue<int, vector<int>, greater<int>> pq;
+
+        for(int n : nums){
+            pq.push(n); // push number per number into the pq 
+
+            if(pq.size()>k){ // the small heap is the size of k
+                pq.pop(); // pops the smallest 
+            }
+        }
+
+        return pq.top(); // return the kth kargets number
+    }
+};
